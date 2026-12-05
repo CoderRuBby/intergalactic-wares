@@ -10,11 +10,6 @@ CREATE SCHEMA IF NOT EXISTS reviews AUTHORIZATION db_admin;
 CREATE SCHEMA IF NOT EXISTS shopping_carts AUTHORIZATION db_admin;
 CREATE SCHEMA IF NOT EXISTS orders AUTHORIZATION db_admin;
 
-CREATE TABLE users.login_credentials (
-    credential_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    email CITEXT NOT NULL UNIQUE CHECK (length (email) <= 254 AND email LIKE '%@%'),
-    password_hash TEXT NOT NULL
-);
 
 CREATE TABLE users.users (
     user_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -26,9 +21,17 @@ CREATE TABLE users.users (
     user_bio TEXT CHECK (length(user_bio) <= 250) 
 );
 
+CREATE TABLE users.login_credentials (
+    credential_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES users.users(user_id) ON DELETE CASCADE,
+    email CITEXT NOT NULL UNIQUE CHECK (length (email) <= 254 AND email LIKE '%@%'),
+    password_hash TEXT NOT NULL
+);
+
 CREATE TABLE users.delivery_addresses (
     address_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id BIGINT NOT NULL REFERENCES users.users(user_id) ON DELETE CASCADE,
+    galaxy TEXT NOT NULL,
     address_name TEXT NOT NULL,
     street_address TEXT NOT NULL,
     address_city TEXT NOT NULL,
