@@ -1,3 +1,5 @@
+import { FilterOption } from '../types/filters';
+
 export const usersMockData = [
   {
     user_id: 1,
@@ -47,30 +49,30 @@ export const paymentMethodsMockData = [
   },
 ];
 
-export const categoriesMockData = [
+export const categoriesMockData: FilterOption[] = [
   {
     category_id: 1,
-    category_parent_id: null,
     category_name: 'electronics',
     category_slug: 'electronics',
+    subcategories: [
+      {
+        category_id: 3,
+        category_name: 'computers',
+        category_slug: 'computers',
+      },
+    ],
   },
   {
     category_id: 2,
-    category_parent_id: null,
     category_name: 'apparel',
     category_slug: 'apparel',
-  },
-  {
-    category_id: 3,
-    category_parent_id: 1,
-    category_name: 'computers',
-    category_slug: 'computers',
+    subcategories: [],
   },
   {
     category_id: 4,
-    category_parent_id: null,
     category_name: 'appliances',
     category_slug: 'appliances',
+    subcategories: [],
   },
 ];
 
