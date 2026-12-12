@@ -1,8 +1,12 @@
 import Image from 'next/image';
 
-export default function FilterButton() {
+interface FilterButtonProps {
+  onClick: () => void;
+}
+
+export default function FilterButton({ onClick }: FilterButtonProps) {
   return (
-    <button type='button' aria-label='filter product'>
+    <button type='button' aria-label='filter product' onClick={onClick}>
       <Image
         src='/placeholder.svg'
         alt='filter product'
