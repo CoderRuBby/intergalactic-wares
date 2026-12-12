@@ -1,6 +1,10 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import HeaderNav from '@/app/components/header-nav/header-nav';
 import { render, screen } from '@testing-library/react';
+
+vi.mock('@/app/components/header-nav/filter-widget/product-filter-widget', () => ({
+  default: () => <button type='button' aria-label='filter product' />,
+}));
 
 describe('HeaderNav', () => {
   let component: React.ReactElement;
