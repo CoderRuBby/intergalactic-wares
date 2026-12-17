@@ -28,21 +28,17 @@ describe('ProductFilterClient', () => {
 
         await user.click(filterButton);
 
+        const legend = screen.getByRole('group', { name: categoryName });
         const categoryRole = screen.getByRole('checkbox', {
           name: categoryName,
         });
 
+        expect(legend).toBeInTheDocument();
         expect(categoryRole).toBeInTheDocument();
       });
 
-      it.skip('will display subcategories', async () => {
+      it('will display subcategories', async () => {
         const user = userEvent.setup();
-        const categoryName = 'Electronics';
-        const categorySlug = 'electronics';
-        const electronicsCategory = createFixtureFilter({
-          category_name: categoryName,
-          category_slug: categorySlug,
-        });
         const subCategoryName = 'Laptops';
         const subCategorySlug = 'laptop';
         const laptopSubCategory = createFixtureFilter({
@@ -50,20 +46,27 @@ describe('ProductFilterClient', () => {
           category_name: subCategoryName,
           category_slug: subCategorySlug,
         });
-        const categories = [electronicsCategory, laptopSubCategory];
+        const categoryName = 'Electronics';
+        const categorySlug = 'electronics';
+        const electronicsCategory = createFixtureFilter({
+          category_name: categoryName,
+          category_slug: categorySlug,
+          subcategories: [laptopSubCategory],
+        });
+        const categories = [electronicsCategory];
 
         render(<ProductFilterClient categories={categories} />);
 
         const filterButton = screen.getByRole('button', { name: /filter/i });
-        const category = screen.queryByRole('checkbox', { name: categoryName });
-        const subCategory = screen.queryByRole('checkbox', {
-          name: subCategoryName,
-        });
-
-        expect(category).not.toBeInTheDocument();
-        expect(subCategory).not.toBeInTheDocument();
 
         await user.click(filterButton);
+
+        const category = screen.getByRole('checkbox', {
+          name: categoryName,
+        });
+        const subCategory = screen.getByRole('checkbox', {
+          name: subCategoryName,
+        });
 
         expect(category).toBeInTheDocument();
         expect(subCategory).toBeInTheDocument();
