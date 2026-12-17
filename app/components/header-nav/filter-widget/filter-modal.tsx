@@ -11,15 +11,33 @@ export default function FilterModal({ categories, isOpen }: FilterModalProps) {
       {isOpen && (
         <form>
           {categories.map((category) => (
-            <label key={category.category_id} htmlFor={category.category_name}>
-              <input
-                type='checkbox'
-                id={category.category_name}
-                name='category_name'
-                value={category.category_name}
-              />
-              {category.category_name}
-            </label>
+            <fieldset key={category.category_id}>
+              <legend>{category.category_name}</legend>
+              <label htmlFor={category.category_name}>
+                <input
+                  type='checkbox'
+                  id={category.category_name}
+                  name='category_name'
+                  value={category.category_name}
+                />
+                {category.category_name}
+              </label>
+              {category.subcategories.length > 0 && (
+                <>
+                  {category.subcategories.map((subcategory) => (
+                    <label key={subcategory.category_name}>
+                      {subcategory.category_name}
+                      <input
+                        type='checkbox'
+                        id={subcategory.category_name}
+                        name='category_name'
+                        value={subcategory.category_name}
+                      />
+                    </label>
+                  ))}
+                </>
+              )}
+            </fieldset>
           ))}
         </form>
       )}
