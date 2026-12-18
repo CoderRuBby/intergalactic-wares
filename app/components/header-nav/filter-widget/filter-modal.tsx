@@ -14,13 +14,13 @@ export default function FilterModal({ categories, isOpen }: FilterModalProps) {
             <fieldset key={category.category_id}>
               <legend>{category.category_name}</legend>
               <label htmlFor={category.category_name}>
+                {'all ' + category.category_name}
                 <input
                   type='radio'
                   id={category.category_name}
                   name='category_name'
                   value={category.category_name}
                 />
-                {category.category_name}
               </label>
               {category.subcategories.length > 0 && (
                 <>
