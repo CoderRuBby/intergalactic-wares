@@ -47,7 +47,7 @@ describe('ProductFilterClient', () => {
 
         const legend = screen.getByRole('group', { name: categoryName });
         const category = screen.getByRole('radio', {
-          name: categoryName,
+          name: 'all ' + categoryName,
         });
 
         expect(legend).toBeInTheDocument();
@@ -79,7 +79,7 @@ describe('ProductFilterClient', () => {
         await user.click(filterButton);
 
         const category = screen.getByRole('radio', {
-          name: categoryName,
+          name: 'all ' + categoryName,
         });
         const subCategory = screen.getByRole('radio', {
           name: subCategoryName,
