@@ -1,7 +1,7 @@
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { createFixtureFilter } from './__fixtures__/filter-button.factory';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import ProductFilterClient from '@/app/components/header-nav/filter-widget/product-filter-client';
 
 describe('ProductFilterClient', () => {
@@ -87,6 +87,40 @@ describe('ProductFilterClient', () => {
 
         expect(category).toBeInTheDocument();
         expect(subCategory).toBeInTheDocument();
+      });
+
+      it('will close when toggling the close button', async () => {
+        const user = userEvent.setup();
+        const categoryName = 'Electronics';
+        const categorySlug = 'electronics';
+        const electronicsCategory = createFixtureFilter({
+          category_name: categoryName,
+          category_slug: categorySlug,
+        });
+        const categories = [electronicsCategory];
+
+        render(<ProductFilterClient categories={categories} />);
+
+        const filterButton = screen.getByRole('button', {
+          name: /filter product/i,
+        });
+
+        await user.click(filterButton);
+
+        const filterModal = screen.getByRole('form', {
+          name: /filter options/i,
+        });
+        const closeButton = within(filterModal).getByRole('button', {
+          name: /x/i,
+        });
+
+        await user.click(closeButton);
+
+        const queryFilterModal = screen.queryByRole('form', {
+          name: /filter options/i,
+        });
+
+        expect(queryFilterModal).not.toBeInTheDocument();
       });
     });
   });
