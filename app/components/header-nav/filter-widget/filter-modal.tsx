@@ -9,7 +9,7 @@ export default function FilterModal({ categories, isOpen }: FilterModalProps) {
   return (
     <>
       {isOpen && (
-        <form>
+        <form aria-label='Filter options'>
           {categories.map((category) => (
             <fieldset key={category.category_id}>
               <legend>{category.category_name}</legend>

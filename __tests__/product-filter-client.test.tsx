@@ -5,6 +5,28 @@ import { render, screen } from '@testing-library/react';
 import ProductFilterClient from '@/app/components/header-nav/filter-widget/product-filter-client';
 
 describe('ProductFilterClient', () => {
+  describe('when FilterButton is not toggled', () => {
+    describe('FilterModule', () => {
+      it('will not display', () => {
+        const categoryName = 'Electronics';
+        const categorySlug = 'electronics';
+        const electronicsCategory = createFixtureFilter({
+          category_name: categoryName,
+          category_slug: categorySlug,
+        });
+        const categories = [electronicsCategory];
+
+        render(<ProductFilterClient categories={categories} />);
+
+        const filterModal = screen.queryByRole('form', {
+          name: /filter options/i,
+        });
+
+        expect(filterModal).not.toBeInTheDocument();
+      });
+    });
+  });
+
   describe('when FilterButton is clicked', () => {
     describe('FilterModule', () => {
       it('will display categories', async () => {
@@ -20,21 +42,16 @@ describe('ProductFilterClient', () => {
         render(<ProductFilterClient categories={categories} />);
 
         const filterButton = screen.getByRole('button', { name: /filter/i });
-        const categoryQuery = screen.queryByRole('checkbox', {
-          name: categoryName,
-        });
-
-        expect(categoryQuery).not.toBeInTheDocument();
 
         await user.click(filterButton);
 
         const legend = screen.getByRole('group', { name: categoryName });
-        const categoryRole = screen.getByRole('checkbox', {
+        const category = screen.getByRole('checkbox', {
           name: categoryName,
         });
 
         expect(legend).toBeInTheDocument();
-        expect(categoryRole).toBeInTheDocument();
+        expect(category).toBeInTheDocument();
       });
 
       it('will display subcategories', async () => {
