@@ -17,7 +17,11 @@ export default function ProductFilterClient({
   return (
     <div>
       <FilterButton onClick={() => setIsOpen(true)} />
-      <FilterModal categories={categories} isOpen={isOpen} />
+      <FilterModal
+        categories={categories}
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+      />
     </div>
   );
 }

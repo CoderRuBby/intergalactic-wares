@@ -3,9 +3,14 @@ import type { FilterOption } from '@/app/types/filters';
 interface FilterModalProps {
   categories: FilterOption[];
   isOpen: boolean;
+  onClose: () => void;
 }
 
-export default function FilterModal({ categories, isOpen }: FilterModalProps) {
+export default function FilterModal({
+  categories,
+  isOpen,
+  onClose,
+}: FilterModalProps) {
   return (
     <>
       {isOpen && (
@@ -39,6 +44,7 @@ export default function FilterModal({ categories, isOpen }: FilterModalProps) {
               )}
             </fieldset>
           ))}
+          <button onClick={onClose}>X</button>
         </form>
       )}
     </>
