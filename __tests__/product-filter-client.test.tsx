@@ -46,7 +46,7 @@ describe('ProductFilterClient', () => {
         await user.click(filterButton);
 
         const legend = screen.getByRole('group', { name: categoryName });
-        const category = screen.getByRole('checkbox', {
+        const category = screen.getByRole('radio', {
           name: categoryName,
         });
 
@@ -78,10 +78,10 @@ describe('ProductFilterClient', () => {
 
         await user.click(filterButton);
 
-        const category = screen.getByRole('checkbox', {
+        const category = screen.getByRole('radio', {
           name: categoryName,
         });
-        const subCategory = screen.getByRole('checkbox', {
+        const subCategory = screen.getByRole('radio', {
           name: subCategoryName,
         });
 

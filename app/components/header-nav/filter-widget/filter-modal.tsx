@@ -15,7 +15,7 @@ export default function FilterModal({ categories, isOpen }: FilterModalProps) {
               <legend>{category.category_name}</legend>
               <label htmlFor={category.category_name}>
                 <input
-                  type='checkbox'
+                  type='radio'
                   id={category.category_name}
                   name='category_name'
                   value={category.category_name}
@@ -28,7 +28,7 @@ export default function FilterModal({ categories, isOpen }: FilterModalProps) {
                     <label key={subcategory.category_name}>
                       {subcategory.category_name}
                       <input
-                        type='checkbox'
+                        type='radio'
                         id={subcategory.category_name}
                         name='category_name'
                         value={subcategory.category_name}
