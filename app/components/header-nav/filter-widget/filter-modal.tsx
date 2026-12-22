@@ -1,4 +1,5 @@
 import type { FilterOption } from '@/app/types/filters';
+import { ChevronRightIcon } from '@heroicons/react/16/solid';
 import { useEffect, useRef, useState } from 'react';
 
 interface FilterModalProps {
@@ -53,15 +54,13 @@ export default function FilterModal({
                     aria-label={category.category_name}
                     type='button'
                     onClick={() => onClick(category.category_name)}
-                    className='group flex items-center h-mobile-nav-button-heights w-full justify-between pr-45 pl-3 focus:outline-primary-focus hover:bg-hover rounded-md'
+                    className='group flex items-center h-mobile-nav-button-heights w-full justify-between pl-3 focus:outline-primary-focus hover:bg-hover rounded-md'
                   >
                     <span>{category.category_name}</span>
-                    <span
-                      aria-hidden={true}
-                      className='group-focus-visible:bg-gray-600'
-                    >
-                      {selectedCategory === category.category_name ? '-' : '+'}
-                    </span>
+                    <ChevronRightIcon
+                      className='group-focus-visible:text-gray-800 size-7 group-hover:text-gray-800
+                    '
+                    />
                   </button>
                   {category.category_name === selectedCategory && (
                     <>
