@@ -1,16 +1,10 @@
-import Image from 'next/image';
+import { ShoppingCartIcon } from '@heroicons/react/24/solid';
 import Link from 'next/link';
 
 export default function CartLink() {
   return (
     <Link href='/cart' className=''>
-      <Image
-        src='placeholder.svg'
-        alt='shopping cart'
-        width={800}
-        height={600}
-        className='h-mobile-nav-height w-auto'
-      />
+      <ShoppingCartIcon className='size-8 text-icons' />
     </Link>
   );
 }

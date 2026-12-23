@@ -15,13 +15,13 @@ export default function ProductFilterClient({
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
   return (
-    <div>
+    <>
       <FilterButton onClick={() => setIsOpen(true)} />
       <FilterModal
         categories={categories}
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
       />
-    </div>
+    </>
   );
 }

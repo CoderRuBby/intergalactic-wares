@@ -1,5 +1,6 @@
 import type { FilterOption } from '@/app/types/filters';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/16/solid';
+import { XMarkIcon } from '@heroicons/react/24/solid';
 import { useEffect, useRef, useState } from 'react';
 
 interface FilterModalProps {
@@ -66,11 +67,11 @@ export default function FilterModal({
                         className={`group flex ${isCategorySelected(category.category_name) ? 'justify-start gap-2 underline pl-1' : 'justify-between pl-3'} items-center dialog-buttons h-mobile-nav-button-heights w-full`}
                       >
                         {isCategorySelected(category.category_name) && (
-                          <ChevronLeftIcon className='text-icons group-focus-visible:text-hover size-7 group-hover:text-hover' />
+                          <ChevronLeftIcon className='text-icons group-focus-visible:text-hover size-8 group-hover:text-hover' />
                         )}
                         <span>{category.category_name}</span>
                         {!isCategorySelected(category.category_name) && (
-                          <ChevronRightIcon className='text-icons group-focus-visible:text-hover size-7 group-hover:text-hover' />
+                          <ChevronRightIcon className='text-icons group-focus-visible:text-hover size-8 group-hover:text-hover' />
                         )}
                       </button>
                       {isCategorySelected(category.category_name) && (
@@ -116,7 +117,7 @@ export default function FilterModal({
               type='button'
               className='pl-3 pr-3 fixed bottom-30 right-10 rounded-md focus:outline-primary-focus border-2 border-primary-border dialog-buttons'
             >
-              X
+              <XMarkIcon className='size-8 text-icons' />
             </button>
           </div>
         </dialog>

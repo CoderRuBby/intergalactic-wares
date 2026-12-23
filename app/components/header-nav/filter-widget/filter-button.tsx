@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { AdjustmentsHorizontalIcon } from '@heroicons/react/24/outline';
 
 interface FilterButtonProps {
   onClick: () => void;
@@ -7,13 +7,7 @@ interface FilterButtonProps {
 export default function FilterButton({ onClick }: FilterButtonProps) {
   return (
     <button type='button' aria-label='filter product' onClick={onClick}>
-      <Image
-        src='/placeholder.svg'
-        alt='filter product'
-        width={800}
-        height={600}
-        className='h-mobile-nav-height w-auto border-2 border-primary-border rounded-md'
-      />
+      <AdjustmentsHorizontalIcon className='size-8 text-icons' />
     </button>
   );
 }
