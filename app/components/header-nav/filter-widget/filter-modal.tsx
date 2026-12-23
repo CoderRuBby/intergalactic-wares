@@ -63,19 +63,19 @@ export default function FilterModal({
                         aria-label={category.category_name}
                         type='button'
                         onClick={() => onClick(category.category_name)}
-                        className={`group flex ${isCategorySelected(category.category_name) ? 'justify-start gap-2 underline pl-1' : 'justify-between pl-3'} items-center h-mobile-nav-button-heights w-full focus:outline-primary-focus hover:bg-hover rounded-md`}
+                        className={`group flex ${isCategorySelected(category.category_name) ? 'justify-start gap-2 underline pl-1' : 'justify-between pl-3'} items-center h-mobile-nav-button-heights w-full focus-visible:outline-2 focus-visible:outline-primary-focus hover:text-hover rounded-md hover:outline-2 hover:outline-hover`}
                       >
                         {isCategorySelected(category.category_name) && (
-                          <ChevronLeftIcon className='group-focus-visible:text-gray-800 size-7 group-hover:text-gray-800' />
+                          <ChevronLeftIcon className='text-icons group-focus-visible:text-hover size-7 group-hover:text-hover' />
                         )}
                         <span>{category.category_name}</span>
                         {!isCategorySelected(category.category_name) && (
-                          <ChevronRightIcon className='group-focus-visible:text-gray-800 size-7 group-hover:text-gray-800' />
+                          <ChevronRightIcon className='text-icons group-focus-visible:text-hover size-7 group-hover:text-hover' />
                         )}
                       </button>
                       {isCategorySelected(category.category_name) && (
                         <>
-                          <div className='flex h-mobile-nav-height items-center gap-2 pl-3 rounded-sm focus-within:ring-2 focus-within:ring-primary-focus hover:bg-hover'>
+                          <div className='flex h-mobile-nav-height items-center gap-2 pl-3 rounded-sm focus-within:ring-2 focus-within:ring-primary-focus text-secondary-text hover:text-hover hover:outline-2 hover:outline-hover'>
                             <input
                               type='radio'
                               id={category.category_name}
@@ -90,7 +90,7 @@ export default function FilterModal({
                           {category.subcategories.map((subcategory) => (
                             <div
                               key={subcategory.category_name}
-                              className='h-mobile-nav-height flex items-center gap-2 pl-3 rounded-sm focus-within:ring-2 focus-within:ring-primary-focus hover:bg-hover'
+                              className='h-mobile-nav-height flex items-center gap-2 pl-3 rounded-sm focus-within:ring-2 focus-within:ring-primary-focus hover:text-hover text-secondary-text hover:outline-2 hover:outline-hover'
                             >
                               <input
                                 type='radio'
