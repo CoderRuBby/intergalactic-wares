@@ -110,7 +110,7 @@ describe('ProductFilterClient', () => {
 
         await user.click(filterButton);
 
-        const filterModal = screen.getByRole('form', {
+        const filterModal = screen.getByRole('dialog', {
           name: /filter options/i,
         });
         const closeButton = within(filterModal).getByRole('button', {
@@ -119,7 +119,7 @@ describe('ProductFilterClient', () => {
 
         await user.click(closeButton);
 
-        const queryFilterModal = screen.queryByRole('form', {
+        const queryFilterModal = screen.queryByRole('dialog', {
           name: /filter options/i,
         });
 
