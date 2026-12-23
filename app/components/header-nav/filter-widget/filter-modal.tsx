@@ -63,7 +63,7 @@ export default function FilterModal({
                         aria-label={category.category_name}
                         type='button'
                         onClick={() => onClick(category.category_name)}
-                        className={`group flex ${isCategorySelected(category.category_name) ? 'justify-start gap-2' : 'justify-between'} items-center h-mobile-nav-button-heights w-full pl-3 focus:outline-primary-focus hover:bg-hover rounded-md`}
+                        className={`group flex ${isCategorySelected(category.category_name) ? 'justify-start gap-2 underline' : 'justify-between'} items-center h-mobile-nav-button-heights w-full pl-3 focus:outline-primary-focus hover:bg-hover rounded-md`}
                       >
                         {isCategorySelected(category.category_name) && (
                           <ChevronLeftIcon className='group-focus-visible:text-gray-800 size-7 group-hover:text-gray-800' />
@@ -81,7 +81,7 @@ export default function FilterModal({
                               id={category.category_name}
                               name='category_name'
                               value={category.category_name}
-                              className='focus:outline-primary-focus'
+                              className='sr-only'
                             />
                             <label htmlFor={category.category_name}>
                               {'all ' + category.category_name}
@@ -97,7 +97,7 @@ export default function FilterModal({
                                 id={subcategory.category_name}
                                 name='category_name'
                                 value={subcategory.category_name}
-                                className='focus:outline-primary-focus'
+                                className='sr-only'
                               />
                               <label htmlFor={subcategory.category_name}>
                                 {subcategory.category_name}
