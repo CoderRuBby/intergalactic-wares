@@ -23,9 +23,15 @@
 
   --spacing-mobile-nav-height: clamp(55px, 7vh, 6rem);
   --spacing-mobile-nav-button-heights: 4.3rem;
+
+  --shadow-buttons: inset 0px 0px 7px 0px #ffffff61;
 }
 
 dialog,
 [role='dialog'] {
   @apply text-primary-text text-mobile;
+}
+
+.dialog-buttons {
+  @apply focus-visible:outline-2 focus-visible:outline-primary-focus hover:text-hover rounded-md hover:outline-1 hover:outline-hover hover:shadow-buttons hover:backdrop-blur-sm focus-visible:backdrop-blur-sm;
 }
