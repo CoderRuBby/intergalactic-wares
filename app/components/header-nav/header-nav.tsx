@@ -6,7 +6,7 @@ import ProductFilterWidget from './filter-widget/product-filter-widget';
 
 export default function HeaderNav() {
   return (
-    <header className='p-1'>
+    <header className='p-3 flex flex-col gap-3'>
       <div className='w-full flex items-center gap-3 justify-between '>
         <LogoLink />
         <div className='flex flex-row gap-2 items-center'>
@@ -14,7 +14,7 @@ export default function HeaderNav() {
           <CartLink />
         </div>
       </div>
-      <div className='flex justify-center mt-1 gap-1'>
+      <div className='flex justify-evenly gap-3'>
         <ProductFilterWidget />
         <SearchBar />
       </div>

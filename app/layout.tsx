@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body className='min-h-full flex flex-col bg-primary text-primary-text text-mobile'>
         <HeaderNav />
         {/* urlParams && url <SideNav /> */}
-        <main className='flex flex-1'>{children}</main>
+        <main className='flex flex-1 p-3'>{children}</main>
         <FooterNav />
       </body>
     </html>

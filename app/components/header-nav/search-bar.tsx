@@ -1,6 +1,6 @@
 export default function SearchBar() {
   return (
-    <search className='w-full'>
+    <search>
       <label htmlFor='search' />
       <input
         id='search'
