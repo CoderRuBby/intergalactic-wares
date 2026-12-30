@@ -5,11 +5,11 @@ export default function LogoLink() {
   return (
     <Link href='/'>
       <Image
-        src='placeholder.svg'
+        src='/logo-wordmark.svg'
         alt='Intergalactic Wares logo'
-        width={800}
-        height={600}
-        className='h-mobile-nav-height w-auto'
+        width={1546}
+        height={410}
+        className='h-10 w-auto'
       />
     </Link>
   );
